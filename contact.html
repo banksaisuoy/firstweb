@@ -3,43 +3,138 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" type="text/css" href="style.css">
+    <title>Contact Us</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
 </head>
-<body>
-    <div class="navbar">
-        <a href="index.html">หน้าแรก</a>
-        <a href="about.html">เกี่ยวกับ</a>
-        <a href="service.html">บริการ</a>
-        <a href="contact.html">ติดต่อ</a>
-        <a href="register.html">สมัครงาน</a>
-        <div class="search">
-            <input type="text" placeholder="Search...">
-            <button type="submit"><i class="fa fa-search"></i></button>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+    <!-- Navbar -->
+    <nav class="bg-white/70 backdrop-blur-md sticky top-0 z-50 border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-xl font-bold text-slate-900 tracking-tight">ร้านค้าออนไลน์</a>
+                </div>
+                <div class="md:hidden ml-auto">
+            <button onclick="toggleMobileMenu()" class="text-slate-600 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 rounded-md p-2">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
         </div>
-    </div>
-    <article>
-    <form action="contact.php" method="post">
-        <div>
-            <label for="name">Name:</label>
-            <input type="text" id="name" name="name" required>
+        <div class="hidden md:block ml-auto">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html" class="px-3 py-2 rounded-md text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">หน้าแรก</a>
+                        <a href="about.html" class="px-3 py-2 rounded-md text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">เกี่ยวกับ</a>
+                        <a href="service.html" class="px-3 py-2 rounded-md text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">บริการ</a>
+                        <a href="contact.html" class="px-3 py-2 rounded-md text-sm font-medium text-slate-900 bg-slate-100 transition">ติดต่อ</a>
+                        <a href="register.html" class="px-3 py-2 rounded-md text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">สมัครงาน</a>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div>
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email" required>
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md border-b border-slate-200">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-900 hover:bg-slate-100 transition">หน้าแรก</a>
+                <a href="about.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">เกี่ยวกับ</a>
+                <a href="service.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">บริการ</a>
+                <a href="contact.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">ติดต่อ</a>
+                <a href="register.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">สมัครงาน</a>
+            </div>
         </div>
-        <div>
-            <label for="subject">Subject:</label>
-            <input type="text" id="subject" name="subject" required>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-8 sm:p-10">
+            <header class="text-center mb-10">
+                <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Contact Us</h1>
+                <p class="mt-2 text-slate-500">We'd love to hear from you. Send us a message!</p>
+            </header>
+
+            <form action="contact.php" method="post" class="space-y-6" onsubmit="event.preventDefault(); showToast('Message Sent Successfully!'); this.reset();">
+                <div>
+                    <label for="name" class="block text-sm font-medium text-slate-700 mb-1">Name:</label>
+                    <input type="text" id="name" name="name" required class="w-full px-4 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent transition-shadow text-slate-900 placeholder-slate-400 bg-white">
+                </div>
+
+                <div>
+                    <label for="email" class="block text-sm font-medium text-slate-700 mb-1">Email:</label>
+                    <input type="email" id="email" name="email" required class="w-full px-4 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent transition-shadow text-slate-900 placeholder-slate-400 bg-white">
+                </div>
+
+                <div>
+                    <label for="subject" class="block text-sm font-medium text-slate-700 mb-1">Subject:</label>
+                    <input type="text" id="subject" name="subject" required class="w-full px-4 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent transition-shadow text-slate-900 placeholder-slate-400 bg-white">
+                </div>
+
+                <div>
+                    <label for="message" class="block text-sm font-medium text-slate-700 mb-1">Message:</label>
+                    <textarea id="message" name="message" rows="5" required class="w-full px-4 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent transition-shadow text-slate-900 placeholder-slate-400 bg-white resize-y"></textarea>
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit" class="w-full bg-slate-900 text-white px-6 py-3 rounded-md font-medium hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-900 transition-all duration-200 active:scale-[0.98]">
+                        Send Message
+                    </button>
+                </div>
+            </form>
         </div>
-        <div>
-            <label for="message">Message:</label>
-            <textarea id="message" name="message" required></textarea>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-auto">
+        <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-sm text-slate-500">&copy; 2021 Website. All rights reserved.</p>
         </div>
-        <div>
-            <input type="submit" value="Send Message">
-        </div>
-    </form>
-    </article>
+    </footer>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <script>
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-slate-900 text-white px-6 py-3 rounded-md shadow-lg transform transition-all duration-300 translate-y-full opacity-0 flex items-center justify-between min-w-[250px] pointer-events-auto';
+            toast.innerHTML = `
+                <span class="font-medium">${message}</span>
+                <button onclick="this.parentElement.remove()" class="text-slate-300 hover:text-white ml-4 focus:outline-none">
+                    &times;
+                </button>
+            `;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-full', 'opacity-0');
+                toast.classList.add('translate-y-0', 'opacity-100');
+            });
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-full', 'opacity-0');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3000);
+        }
+    </script>
+
+    <!-- Mobile menu script -->
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+            }
+        }
+    </script>
+
 </body>
 </html>
