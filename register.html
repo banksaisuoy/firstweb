@@ -1,97 +1,157 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Document</title>
-	<link rel="stylesheet" type="text/css" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สมัครงาน</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
 </head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+    <!-- Navbar -->
+    <nav class="bg-white/70 backdrop-blur-md sticky top-0 z-50 border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-xl font-bold text-slate-900 tracking-tight">ร้านค้าออนไลน์</a>
+                </div>
+                <div class="md:hidden ml-auto">
+            <button onclick="toggleMobileMenu()" class="text-slate-600 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 rounded-md p-2">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+        <div class="hidden md:block ml-auto">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html" class="px-3 py-2 rounded-md text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">หน้าแรก</a>
+                        <a href="about.html" class="px-3 py-2 rounded-md text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">เกี่ยวกับ</a>
+                        <a href="service.html" class="px-3 py-2 rounded-md text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">บริการ</a>
+                        <a href="contact.html" class="px-3 py-2 rounded-md text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">ติดต่อ</a>
+                        <a href="register.html" class="px-3 py-2 rounded-md text-sm font-medium text-slate-900 bg-slate-100 transition">สมัครงาน</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md border-b border-slate-200">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-900 hover:bg-slate-100 transition">หน้าแรก</a>
+                <a href="about.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">เกี่ยวกับ</a>
+                <a href="service.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">บริการ</a>
+                <a href="contact.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">ติดต่อ</a>
+                <a href="register.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">สมัครงาน</a>
+            </div>
+        </div>
+    </nav>
 
-</html>
+    <!-- Main Content -->
+    <main class="flex-grow max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-8 sm:p-10">
+            <header class="text-center mb-10">
+                <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">สมัครงาน</h1>
+                <p class="mt-2 text-slate-500">กรอกข้อมูลเพื่อร่วมงานกับเรา</p>
+            </header>
 
+            <form action="#" method="post" class="space-y-6" onsubmit="event.preventDefault(); showToast('Application Submitted Successfully!'); this.reset();">
+                <div>
+                    <label for="name" class="block text-sm font-medium text-slate-700 mb-1">ชื่อ-สกุล:</label>
+                    <input type="text" id="name" name="name" required placeholder="ชื่อ-สกุล" class="w-full px-4 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent transition-shadow text-slate-900 placeholder-slate-400 bg-white">
+                </div>
 
-<!-- Compare this snippet from createweb\index.html: -->
-<html>
-<head>
-	<nav>
-        <ul>
-            <li><a href="index.html">หน้าแรก</a></li>
-            <li><a href="service.html">เกี่ยวกับเรา</a></li>
-            <li><a href="about.html">บริการของเรา</a></li>
-            <li><a href="contact.html">ติดต่อเรา</a></li>
-        </ul>
-    </nav> 
-	<style>
-		form {
-			margin: auto;
-			width: 50%;
-			padding: 10px;
-			background-color: #f2f2f2;
-			border-radius: 5px;
-			box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
-		}
+                <div>
+                    <label for="email" class="block text-sm font-medium text-slate-700 mb-1">อีเมล:</label>
+                    <input type="email" id="email" name="email" required placeholder="อีเมล" class="w-full px-4 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent transition-shadow text-slate-900 placeholder-slate-400 bg-white">
+                </div>
 
-		input[type=text],
-		input[type=email],
-		select,
-		textarea {
-			width: 100%;
-			padding: 12px 20px;
-			margin: 8px 0;
-			display: inline-block;
-			border: 1px solid #ccc;
-			border-radius: 4px;
-			box-sizing: border-box;
-		}
+                <div>
+                    <label for="phone" class="block text-sm font-medium text-slate-700 mb-1">เบอร์โทรศัพท์:</label>
+                    <input type="text" id="phone" name="phone" required placeholder="เบอร์โทรศัพท์" class="w-full px-4 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent transition-shadow text-slate-900 placeholder-slate-400 bg-white">
+                </div>
 
-		input[type=submit],
-		input[type=reset] {
-			background-color: #4CAF50;
-			color: white;
-			padding: 14px 20px;
-			margin: 8px 0;
-			border: none;
-			border-radius: 4px;
-			cursor: pointer;
-		}
+                <div>
+                    <label for="position" class="block text-sm font-medium text-slate-700 mb-1">ตำแหน่งที่สมัคร:</label>
+                    <div class="relative">
+                        <select id="position" name="position" required class="block appearance-none w-full px-4 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent transition-shadow text-slate-900 bg-white pr-8">
+                            <option value="developer">นักพัฒนาซอฟต์แวร์</option>
+                            <option value="designer">นักออกแบบกราฟิก</option>
+                            <option value="marketing">ผู้จัดการ การตลาด</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-500">
+                            <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                        </div>
+                    </div>
+                </div>
 
-		input[type=submit]:hover,
-		input[type=reset]:hover {
-			background-color: #45a049;
-		}
-	</style>
-</head>
-</html>
+                <div>
+                    <label for="resume" class="block text-sm font-medium text-slate-700 mb-1">ประวัติการทำงาน:</label>
+                    <textarea id="resume" name="resume" rows="6" required placeholder="ประวัติการทำงาน" class="w-full px-4 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent transition-shadow text-slate-900 placeholder-slate-400 bg-white resize-y"></textarea>
+                </div>
 
+                <div class="pt-2 flex gap-4">
+                    <button type="submit" class="flex-1 bg-slate-900 text-white px-6 py-3 rounded-md font-medium hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-900 transition-all duration-200 active:scale-[0.98]">
+                        สมัคร
+                    </button>
+                    <button type="reset" class="flex-1 bg-slate-100 text-slate-700 border border-slate-200 px-6 py-3 rounded-md font-medium hover:bg-slate-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-200 transition-all duration-200 active:scale-[0.98]">
+                        รีเซ็ต
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
 
-<html>
-<article>
-<body>
-	<form>
-		<label for="name">ชื่อ-สกุล:</label>
-		<input type="text" id="name" name="name" placeholder="ชื่อ-สกุล">
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-auto">
+        <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-sm text-slate-500">&copy; 2021 Website. All rights reserved.</p>
+        </div>
+    </footer>
 
-		<label for="email">อีเมล:</label>
-		<input type="email" id="email" name="email" placeholder="อีเมล">
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-		<label for="phone">เบอร์โทรศัพท์:</label>
-		<input type="text" id="phone" name="phone" placeholder="เบอร์โทรศัพท์">
+    <script>
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-slate-900 text-white px-6 py-3 rounded-md shadow-lg transform transition-all duration-300 translate-y-full opacity-0 flex items-center justify-between min-w-[250px] pointer-events-auto';
+            toast.innerHTML = `
+                <span class="font-medium">${message}</span>
+                <button onclick="this.parentElement.remove()" class="text-slate-300 hover:text-white ml-4 focus:outline-none">
+                    &times;
+                </button>
+            `;
+            container.appendChild(toast);
 
-		<label for="position">ตำแหน่งที่สมัคร:</label>
-		<select id="position" name="position">
-			<option value="developer">นักพัฒนาซอฟต์แวร์</option>
-			<option value="designer">นักออกแบบกราฟิก</option>
-			<option value="marketing">ผู้จัดการ การตลาด</option>
-		</select>
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-full', 'opacity-0');
+                toast.classList.add('translate-y-0', 'opacity-100');
+            });
 
-		<label for="resume">ประวัติการทำงาน:</label>
-		<textarea id="resume" name="resume" placeholder="ประวัติการทำงาน" style="height:200px"></textarea>
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-full', 'opacity-0');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3000);
+        }
+    </script>
 
-		<input type="submit" value="สมัคร">
-		<input type="reset" value="รีเซ็ต">
-	</form>
+    <!-- Mobile menu script -->
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+            }
+        }
+    </script>
 
 </body>
-</article>
 </html>
